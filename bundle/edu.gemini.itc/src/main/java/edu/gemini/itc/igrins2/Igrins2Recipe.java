@@ -54,8 +54,6 @@ public final class Igrins2Recipe implements SpectroscopyArrayRecipe {
             // we only check on h-band only as the limits are the same
             if (_obsDetailParameters.exposureTime() < _mainInstrument[H_INDEX].getMinExposureTime()) {
                 throw new IllegalArgumentException("The minimum exposure time is " + _mainInstrument[H_INDEX].getMinExposureTime() + " seconds.");
-            } else if (_obsDetailParameters.exposureTime() > _mainInstrument[H_INDEX].getMaxExposureTime()) {
-                throw new IllegalArgumentException("The maximum exposure time is " + _mainInstrument[H_INDEX].getMaxExposureTime() + " seconds.");
             }
         }
         Validation.validate(_mainInstrument[H_INDEX], _obsDetailParameters, _sdParameters);  // other general validations
