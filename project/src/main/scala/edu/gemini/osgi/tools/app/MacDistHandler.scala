@@ -218,23 +218,24 @@ case class MacDistHandler(jre: Option[String], jreName: String)
       "%s_%s".format(meta.executableName(version), d.toString.toLowerCase)
     val dmgname = volname + ".dmg"
     val dest = new File(outDir, dmgname).getPath
-    val args = Array(
+    val args = Seq(
       "hdiutil",
       "create",
+      "-ov",
       "-fs",
       "HFS+",
-      "-size",
-      "500m",
       "-srcfolder",
       appDir.getPath,
       "-volname",
       volname,
       dest
     )
-    val result = Runtime.getRuntime.exec(args).waitFor()
+    val output = new StringBuilder
+    val result = args ! ProcessLogger(l => output.append(l).append('\n'))
     if (result != 0) {
       log.error("*** " + args.mkString(" "))
       log.error("*** HDIUTIL RETURNED " + result)
+      log.error(output.toString)
     }
 
     // And remove the app
